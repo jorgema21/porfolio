@@ -2,12 +2,31 @@ import type { HomeProject } from "../projects.js";
 
 export const lifestyleProjects = [
   {
+    id: "edv34",
+    category: "estilo_de_vida",
+    homeVisible: true,
+    homeSlot: "A2",
+    publishedAt: "2026-11-10",
+    externalUrl:
+      "https://elpais.com/estilo-de-vida/2026-11-10/por-que-nos-da-miedo-recomendar-algo-que-nos-gusta-esta-relacionado-con-la-importancia-que-damos-a-la-opinion-ajena.html",
+    mediumStyle: "El País",
+    title: {
+      es: "El miedo a recomendar algo que nos gusta",
+      en: "Why It’s Scary to Share What You Love",
+    },
+    description: {
+      es: "Al proponer libros, series o viajes a alguien cercano, puede surgir el temor a que cuestione nuestro criterio",
+      en: "Recommending books, TV shows or travel destinations to loved ones can leave us feeling vulnerable to judgment.",
+    },
+  },
+  {
     publishedAt: "2026-11-03",
     id: "edv33",
     category: "estilo_de_vida",
     homeVisible: true,
-    homeSlot: "A2",
-    externalUrl: "https://elpais.com/estilo-de-vida/2026-11-03/de-pedir-ayuda-a-los-padres-a-prestarla-como-afrontar-el-cambio-de-roles-que-llega-con-la-edad-adulta.html",
+    homeSlot: "E2",
+    externalUrl:
+      "https://elpais.com/estilo-de-vida/2026-11-03/de-pedir-ayuda-a-los-padres-a-prestarla-como-afrontar-el-cambio-de-roles-que-llega-con-la-edad-adulta.html",
     mediumStyle: "El País",
     title: {
       es: "Cómo afrontar el cambio de roles que llega con la edad adulta",
@@ -25,7 +44,7 @@ export const lifestyleProjects = [
       "https://elpais.com/estilo-de-vida/2026-10-07/lo-guardo-para-una-ocasion-especial-por-que-nos-cuesta-tanto-estrenar-algunos-objetos.html",
     category: "estilo_de_vida",
     homeVisible: true,
-    homeSlot: "E2",
+    homeSlot: "E3",
     mediumStyle: "El País",
     title: {
       es: "¿Por qué nos cuesta tanto estrenar algunos objetos?",
@@ -42,8 +61,7 @@ export const lifestyleProjects = [
     externalUrl:
       "https://elpais.com/estilo-de-vida/2026-09-29/hasta-que-punto-mis-padres-pueden-convertirse-en-mis-amigos.html",
     category: "estilo_de_vida",
-    homeVisible: true,
-    homeSlot: "E3",
+    homeVisible: false,
     mediumStyle: "El País",
     title: {
       es: "La posible relación de amistad vertical intrafamiliar",

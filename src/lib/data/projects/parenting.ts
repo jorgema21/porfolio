@@ -2,14 +2,30 @@ import type { HomeProject } from "../projects.js";
 
 export const parentingProjects = [
   {
+    id: "mat31",
+    category: "maternidad",
+    homeVisible: true,
+    homeSlot: "A4",
+    publishedAt: "2026-11-10",
+    externalUrl: "https://elpais.com/mamas-papas/familia/2026-11-10/y-si-los-amigos-de-tus-hijos-no-son-los-que-tu-elegirias.html",
+    mediumStyle: "El País",
+    title: {
+      es: "¿Y si no te gustan los amigos de tus hijos?",
+      en: "What If You Don’t Like Your Kids’ Friends?",
+    },
+    description: {
+      es: "Los niños no siempre eligen las amistades que sus padres querrían, pero ¿cuándo conviene intervenir?",
+      en: "Children may not choose the friends their parents would. But when should adults step in?",
+    },
+  },
+  {
     publishedAt: "2026-10-27",
     id: "mat30",
     externalUrl:
       "https://elpais.com/mamas-papas/familia/2026-10-27/tienes-el-mismo-caracter-que-tu-abuelo-como-afectan-a-los-ninos-las-comparaciones-familiares.html",
     category: "maternidad",
-    homeVisible: true,
+    homeVisible: false,
     mediumStyle: "El País",
-    homeSlot: "A4",
     title: {
       es: "¿Cómo pueden afectar a los niños las comparaciones familiares?",
       en: "How Family Comparisons Can Affect Children",
