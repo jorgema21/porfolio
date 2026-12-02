@@ -3,7 +3,7 @@ import type { GeoProjection } from "d3-geo";
 
 import { ATLAS_CENTER, ATLAS_VIEWBOX_SIZE } from "./geometry.js";
 
-import { ATLAS_PROVINCE_ZOOM } from "#lib/utils/travel-atlas/globe/camera.js";
+import { ATLAS_PROVINCE_ZOOM } from "./camera.js";
 
 import type {
   AtlasPlace,
@@ -34,6 +34,32 @@ export function getAtlasMarkerSize(articleCount: number): number {
   const count = Math.max(1, articleCount);
 
   return Math.min(5.5, 2.8 + (Math.sqrt(count) - 1) * 1.6);
+}
+
+export function getAtlasClusterMetrics(count: number, activeCount: number) {
+  const radius = Math.min(11, 5.5 + Math.log2(Math.max(2, count)) * 1.1);
+
+  const digits = String(count).length;
+
+  const fontSize = Math.min(8, radius * 0.9, (radius * 1.4) / (digits * 0.65));
+
+  const hasPartialCoverage = activeCount > 0 && activeCount < count;
+
+  const ringRadius = radius + 2;
+  const ringWidth = 1.5;
+
+  const outerRadius = hasPartialCoverage
+    ? ringRadius + ringWidth / 2
+    : radius + 0.5;
+
+  return {
+    radius,
+    fontSize,
+    ringRadius,
+    ringWidth,
+    hasPartialCoverage,
+    hitRadius: Math.max(14, outerRadius + 2),
+  };
 }
 
 export function getAtlasMarkerPoints(
@@ -182,7 +208,12 @@ export function getAtlasMarkerAtPointer(
         const distance = Math.hypot(item.x - x, item.y - y);
 
         if (item.count > 1) {
-          return distance <= 14;
+          const { hitRadius } = getAtlasClusterMetrics(
+            item.count,
+            item.activeCount,
+          );
+
+          return distance <= hitRadius;
         }
 
         const markerSize = getAtlasMarkerSize(item.articleCount);

@@ -72,6 +72,7 @@
     margin: 0;
     font-size: var(--text-xl);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 640px) {

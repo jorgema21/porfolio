@@ -5,11 +5,7 @@
   --atlas-color-boundary: #8b9699;
   --atlas-color-subdivision: #a5aaa5;
 
-  --atlas-color-highlight: #ebc1a9;
-  --atlas-color-highlight-border: #9e654c;
-
   --atlas-color-sphere-shadow: #233c4b;
-  --atlas-color-label-outline: rgb(0 0 0 / 75%);
 
   /* Layout */
   --atlas-max-width: 1200px;
@@ -23,6 +19,8 @@
     0 3px 10px rgb(25 45 55 / 9%), 0 1px 3px rgb(25 45 55 / 5%);
 
   /* Markers */
+  --atlas-color-marker: var(--color-muted);
+  --atlas-color-marker-selected: var(--color-text);
   --atlas-marker-inactive-opacity: 0.25;
 }
 

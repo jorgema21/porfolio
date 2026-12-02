@@ -4,7 +4,7 @@ import type {
   AtlasRelevance,
 } from "#lib/types/travel-atlas.types.js";
 
-import type { AtlasFilter } from "./index.js";
+import { matchesFilter, type AtlasFilter } from "./index.js";
 
 interface AtlasMarkerEditorial {
   markerPlaces: readonly AtlasPlace[];
@@ -44,7 +44,7 @@ export function getAtlasMarkerEditorial(
       markerRelevance.set(relation.placeId, relation.relevance);
     }
 
-    if (filter === "all" || relation.relevance !== "mention") {
+    if (matchesFilter(relation, filter)) {
       activeMarkerIds.add(relation.placeId);
     }
   }

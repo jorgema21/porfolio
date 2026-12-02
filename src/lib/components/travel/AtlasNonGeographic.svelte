@@ -10,46 +10,43 @@
   }
 
   let { articles, lang }: Props = $props();
+
+  const titleId = $props.id();
 </script>
 
 {#if articles.length > 0}
-  <section
-    class="atlas-non-geographic"
-    aria-labelledby="atlas-non-geographic-title"
-  >
-    <h3 id="atlas-non-geographic-title">
-      {t.travelAtlas.nonGeographic.title}
-    </h3>
+  <section class="atlas-non-geographic" aria-labelledby={titleId}>
+    <h3 id={titleId}>
+      <p>{t.travelAtlas.nonGeographic.description}</p>
 
-    <p>{t.travelAtlas.nonGeographic.description}</p>
-
-    <ul>
-      {#each articles as article (article.id)}
-        <li>
-          {#if article.externalUrl}
-            <a
-              href={article.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+      <ul>
+        {#each articles as article (article.id)}
+          <li>
+            {#if article.externalUrl}
+              <a
+                href={article.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {article.title[lang]}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">
+                  {t.travelAtlas.aria.newTab}
+                </span>
+              </a>
+            {:else}
               {article.title[lang]}
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only">
-                {t.travelAtlas.aria.newTab}
-              </span>
-            </a>
-          {:else}
-            {article.title[lang]}
-          {/if}
+            {/if}
 
-          {#if article.mediumStyle}
-            <span class="atlas-article-medium">
-              {article.mediumStyle}
-            </span>
-          {/if}
-        </li>
-      {/each}
-    </ul>
+            {#if article.mediumStyle}
+              <span class="atlas-article-medium">
+                {article.mediumStyle}
+              </span>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </h3>
   </section>
 {/if}
 

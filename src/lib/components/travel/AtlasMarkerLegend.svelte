@@ -26,8 +26,7 @@
 
   <li>
     <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="9" />
-      <circle class="legend-ring" cx="10" cy="10" r="7" />
+      <circle class="legend-cluster" cx="10" cy="10" r="8" />
 
       <text x="10" y="10" text-anchor="middle" dominant-baseline="central"
         >4</text
@@ -49,8 +48,10 @@
     padding: 0;
 
     list-style: none;
-    color: var(--color-muted);
-    font-size: var(--text-xs);
+    color: var(--atlas-color-marker);
+
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
   }
 
   .atlas-marker-legend li {
@@ -63,19 +64,20 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    fill: var(--color-travel);
+    fill: currentColor;
   }
 
-  .legend-ring {
-    fill: none;
-    stroke: var(--color-white);
-    stroke-width: 0.7;
+  .legend-cluster {
+    fill: var(--atlas-color-land);
+    stroke: currentColor;
+    stroke-width: 1;
   }
 
   .atlas-marker-legend text {
-    fill: var(--color-white);
+    fill: currentColor;
     font-size: 10px;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 640px) {

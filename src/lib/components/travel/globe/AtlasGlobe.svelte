@@ -27,7 +27,11 @@
 
   import { AtlasGlobeCamera } from "#lib/utils/travel-atlas/globe/camera-controller.svelte.js";
 
-  import { fitAtlasBoundary } from "#lib/utils/travel-atlas/globe/fit.js";
+  import {
+    fitAtlasBoundary,
+    fitAtlasGroupBoundaries,
+    fitAtlasGroupPoints,
+  } from "#lib/utils/travel-atlas/globe/fit.js";
 
   import {
     ATLAS_VIEWBOX_SIZE,
@@ -54,6 +58,8 @@
     countryCode: string | null;
     region: AtlasPlace | null;
     province: AtlasPlace | null;
+    groupCountries?: readonly AtlasPlace[];
+    groupLabel?: string | null;
   }
 
   let {
@@ -66,6 +72,8 @@
     countryCode,
     region,
     province,
+    groupCountries = [],
+    groupLabel = null,
   }: Props = $props();
 
   let resetSequence = 0;
@@ -102,7 +110,12 @@
   export function resetView(
     place: AtlasPlace | null = focus,
     code: string | null = countryCode,
+    countries: readonly AtlasPlace[] = groupCountries,
   ): void {
+    if (!place && countries.length > 0) {
+      resetGroupView(countries);
+      return;
+    }
     const sequence = ++resetSequence;
 
     individualMarkerZoom = ATLAS_PROVINCE_ZOOM;
@@ -143,6 +156,43 @@
         if (sequence === resetSequence) {
           console.error("Error al calcular el encuadre geográfico:", error);
         }
+      });
+  }
+
+  function resetGroupView(countries: readonly AtlasPlace[]): void {
+    const sequence = ++resetSequence;
+    individualMarkerZoom = ATLAS_PROVINCE_ZOOM;
+    stopAutoRotation();
+    cameraController.stopInertia();
+
+    const fallback = fitAtlasGroupPoints(countries, minZoom, maxZoom);
+    if (fallback) moveCamera(fallback);
+    else cameraController.resetView(null);
+
+    const requestedTarget = camera.target;
+    void getAtlasWorldTopology("full")
+      .then((world) => {
+        if (
+          sequence !== resetSequence ||
+          dragging ||
+          camera.target !== requestedTarget
+        )
+          return;
+        const boundaries = countries.map((country) =>
+          world.features.find(
+            (item) => item.properties.country === country.boundaryId,
+          ),
+        );
+        const available = boundaries.filter(
+          (boundary) => boundary !== undefined,
+        );
+        if (available.length !== countries.length) return;
+        const position = fitAtlasGroupBoundaries(available, minZoom, maxZoom);
+        if (position) moveCamera(position);
+      })
+      .catch((error: unknown) => {
+        if (sequence === resetSequence)
+          console.error("Error al encuadrar la agrupación geográfica:", error);
       });
   }
 
@@ -194,6 +244,7 @@
 
     if (!center) return false;
 
+    cancelPendingFocus();
     cameraController.stopInertia();
 
     moveCamera({
@@ -435,8 +486,8 @@
   let lang = $derived(langSignal.current);
 
   let accessibleLabel = $derived(
-    focus
-      ? `${t.travelAtlas.aria.globeSelectedPrefix} ${focus.name[lang]}`
+    focus || groupLabel
+      ? `${t.travelAtlas.aria.globeSelectedPrefix} ${focus?.name[lang] ?? groupLabel}`
       : t.travelAtlas.aria.globe,
   );
 </script>
@@ -457,7 +508,6 @@
       <AtlasGlobeLayers
         {projection}
         zoom={camera.current.zoom}
-        {focus}
         {countryCode}
         {region}
         {province}
@@ -508,7 +558,6 @@
     cursor: grab;
     touch-action: none;
     user-select: none;
-    appearance: none;
   }
 
   .globe.dragging {

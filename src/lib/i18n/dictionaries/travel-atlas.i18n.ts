@@ -62,6 +62,7 @@ type TravelAtlasDict = {
   stopRotation: string;
   retry: string;
   mapLoadError: string;
+  distributionDetails: string;
 };
 
 export const travelAtlas: Record<"es" | "en", TravelAtlasDict> = {
@@ -131,6 +132,7 @@ export const travelAtlas: Record<"es" | "en", TravelAtlasDict> = {
     stopRotation: "Detener giro",
     retry: "Reintentar",
     mapLoadError: "No se ha podido cargar toda la cartografía.",
+    distributionDetails: "Ver desglose",
   },
   en: {
     title: "Travel atlas",
@@ -198,5 +200,6 @@ export const travelAtlas: Record<"es" | "en", TravelAtlasDict> = {
     stopRotation: "Stop rotation",
     retry: "Retry",
     mapLoadError: "Some map data could not be loaded.",
+    distributionDetails: "View breakdown",
   },
 };

@@ -40,6 +40,8 @@
     searchAtlasDestinations(index, destinationList, searchQuery, lang),
   );
 
+  const searchInputId = $props.id();
+
   function selectSearchResult(place: AtlasPlace): void {
     onselect(place);
     searchQuery = "";
@@ -53,12 +55,12 @@
 
 <div class="atlas-toolbar">
   <div class="atlas-search">
-    <label for="atlas-search-input">
+    <label for={searchInputId}>
       {t.travelAtlas.search.label}
     </label>
 
     <input
-      id="atlas-search-input"
+      id={searchInputId}
       type="search"
       autocomplete="off"
       placeholder={t.travelAtlas.search.placeholder}
@@ -225,23 +227,6 @@
     font: inherit;
   }
 
-  .atlas-search-results {
-    position: absolute;
-    z-index: 10;
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    max-height: 260px;
-    overflow-y: auto;
-    padding: var(--space-2);
-
-    border: var(--border-1);
-    border-radius: var(--radius-sm);
-    background: var(--color-white);
-    box-shadow: var(--atlas-dropdown-shadow);
-  }
-
   .atlas-destination-list {
     position: relative;
     min-width: 0;
@@ -287,6 +272,7 @@
     transform: rotate(45deg);
   }
 
+  .atlas-search-results,
   .atlas-destination-options {
     position: absolute;
     z-index: 10;
@@ -294,7 +280,6 @@
     left: 0;
     right: 0;
 
-    max-height: 300px;
     overflow-y: auto;
     padding: var(--space-2);
 
@@ -302,6 +287,14 @@
     border-radius: var(--radius-sm);
     background: var(--color-white);
     box-shadow: var(--atlas-dropdown-shadow);
+  }
+
+  .atlas-search-results {
+    max-height: 260px;
+  }
+
+  .atlas-destination-options {
+    max-height: 300px;
   }
 
   .atlas-search-results button,

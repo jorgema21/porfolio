@@ -103,3 +103,35 @@ export function getAtlasDonutLayout(
 
   return { total, arcs };
 }
+
+function getSegmentPoint(percent: number): string {
+  if (Math.abs(percent) < 1e-9 || Math.abs(percent - 100) < 1e-9) {
+    return `${ATLAS_CENTER} ${ATLAS_CENTER - ATLAS_DONUT_RADIUS}`;
+  }
+
+  const angle = (percent / 100) * 2 * Math.PI - Math.PI / 2;
+
+  const x = ATLAS_CENTER + Math.cos(angle) * ATLAS_DONUT_RADIUS;
+  const y = ATLAS_CENTER + Math.sin(angle) * ATLAS_DONUT_RADIUS;
+
+  return `${x} ${y}`;
+}
+
+export function getAtlasDonutSegmentPath(
+  offset: number,
+  length: number,
+): string {
+  const radius = ATLAS_DONUT_RADIUS;
+  const start = getSegmentPoint(offset);
+
+  if (length >= 100 - 1e-9) {
+    const middle = getSegmentPoint(offset + 50);
+
+    return `M ${start} A ${radius} ${radius} 0 0 1 ${middle} A ${radius} ${radius} 0 0 1 ${start} Z`;
+  }
+
+  const end = getSegmentPoint(offset + length);
+  const largeArc = length > 50 ? 1 : 0;
+
+  return `M ${start} A ${radius} ${radius} 0 ${largeArc} 1 ${end}`;
+}

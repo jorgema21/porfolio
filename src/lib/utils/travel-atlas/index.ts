@@ -283,13 +283,12 @@ function getBranchIds(index: AtlasIndex, placeId: string | null): Set<string> {
   return result;
 }
 
-function matchesFilter(
+export function matchesFilter(
   relation: AtlasArticlePlace,
   filter: AtlasFilter,
 ): boolean {
   return filter === "all" || relation.relevance !== "mention";
 }
-
 function bestRelevance(relations: readonly AtlasArticlePlace[]): number {
   return relations.reduce(
     (best, relation) => Math.min(best, relevanceOrder[relation.relevance]),
@@ -309,8 +308,32 @@ export function getAtlasCoverage(
   filter: AtlasFilter = "all",
   placeId: string | null = null,
 ): AtlasCoverage {
-  const branchIds = getBranchIds(index, placeId);
+  return getCoverageForBranch(
+    index,
+    filter,
+    getBranchIds(index, placeId),
+    placeId,
+  );
+}
 
+export function getAtlasCoverageForRoots(
+  index: AtlasIndex,
+  filter: AtlasFilter,
+  rootIds: readonly string[],
+): AtlasCoverage {
+  const branchIds = new Set<string>();
+  for (const id of rootIds) {
+    for (const branchId of getBranchIds(index, id)) branchIds.add(branchId);
+  }
+  return getCoverageForBranch(index, filter, branchIds, null);
+}
+
+function getCoverageForBranch(
+  index: AtlasIndex,
+  filter: AtlasFilter,
+  branchIds: ReadonlySet<string>,
+  placeId: string | null,
+): AtlasCoverage {
   const matchingRelations = index.relations.filter(
     (relation) =>
       branchIds.has(relation.placeId) && matchesFilter(relation, filter),

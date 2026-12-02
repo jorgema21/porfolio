@@ -1,29 +1,47 @@
 <script lang="ts">
   import { asset } from "$app/paths";
   import { t } from "#lib/i18n/index.svelte.js";
-  import type { getAtlasCoverage } from "#lib/utils/travel-atlas/index.js";
+
+  import type { Lang } from "#lib/types/project.types.js";
   import type { AtlasPlace } from "#lib/types/travel-atlas.types.js";
 
-  type Coverage = ReturnType<typeof getAtlasCoverage>;
-  type Lang = keyof AtlasPlace["name"];
+  import type {
+    AtlasCoverage,
+    AtlasIndex,
+  } from "#lib/utils/travel-atlas/index.js";
+
+  import type { AtlasGeographicGroup } from "#lib/utils/travel-atlas/geography.js";
+  import { getAtlasNavigationLabel } from "#lib/utils/travel-atlas/navigation.js";
 
   interface Props {
+    index: AtlasIndex;
     selectedPlace: AtlasPlace | null;
     path: AtlasPlace[];
-    coverage: Coverage;
+    coverage: AtlasCoverage;
     lang: Lang;
     accentColor: string;
+    group?: AtlasGeographicGroup | null;
+    onselectgroup?: (id: string) => void;
     onselect: (placeId: string | null) => void;
   }
 
-  let { selectedPlace, path, coverage, lang, accentColor, onselect }: Props =
-    $props();
-
-  let showAllArticles = $state(false);
-
-  let previousPlaceId: string | null | undefined;
+  let {
+    index,
+    selectedPlace,
+    path,
+    coverage,
+    lang,
+    accentColor,
+    group = null,
+    onselectgroup,
+    onselect,
+  }: Props = $props();
 
   const articleListId = $props.id();
+
+  let showAllArticles = $state(false);
+  let previousPlaceId: string | null | undefined;
+
   const villageIllustrations: Readonly<Partial<Record<string, string>>> = {
     ESP: "spain/village.svg",
   };
@@ -50,7 +68,7 @@
   );
 
   $effect(() => {
-    const currentPlaceId = selectedPlace?.id;
+    const currentPlaceId = selectedPlace?.id ?? group?.id;
 
     if (currentPlaceId !== previousPlaceId) {
       previousPlaceId = currentPlaceId;
@@ -68,24 +86,36 @@
     class="ticket-identity"
     class:has-illustration={illustrationUrl !== null}
   >
-    {#if selectedPlace}
+    {#if selectedPlace || group}
       <nav class="ticket-path" aria-label={t.travelAtlas.aria.geographicPath}>
         <button type="button" onclick={() => onselect(null)}>
           {t.travelAtlas.allDestinations}
         </button>
 
+        {#if group && selectedPlace && onselectgroup}
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            onclick={() => {
+              if (group) onselectgroup?.(group.id);
+            }}>{group.name[lang]}</button
+          >
+        {/if}
+
         {#each path.slice(0, -1) as ancestor (ancestor.id)}
           <span aria-hidden="true">/</span>
 
           <button type="button" onclick={() => onselect(ancestor.id)}>
-            {ancestor.name[lang]}
+            {getAtlasNavigationLabel(index, ancestor, lang)}
           </button>
         {/each}
       </nav>
     {/if}
 
     <h3>
-      {selectedPlace ? selectedPlace.name[lang] : t.travelAtlas.allDestinations}
+      {selectedPlace?.name[lang] ??
+        group?.name[lang] ??
+        t.travelAtlas.allDestinations}
     </h3>
     {#if illustrationUrl}
       <span
@@ -97,7 +127,7 @@
   </div>
 
   <div class="ticket-editorial">
-    {#if selectedPlace}
+    {#if selectedPlace || group}
       <p class="ticket-caption">
         {coverage.articleCount}
         {coverage.articleCount === 1
@@ -172,7 +202,7 @@
 <style>
   .boarding-pass {
     --atlas-tint: color-mix(
-      in oklch,
+      in srgb,
       var(--atlas-accent) 7%,
       var(--color-white)
     );
@@ -234,8 +264,6 @@
     mask-size: contain;
     mask-position: center;
     mask-repeat: no-repeat;
-
-    opacity: 1;
 
     pointer-events: none;
   }
@@ -354,7 +382,7 @@
   }
 
   .article-item a:hover {
-    color: var(--atlas-accent);
+    color: color-mix(in oklch, var(--atlas-accent) 75%, var(--color-black));
   }
 
   .article-medium,
@@ -414,10 +442,6 @@
 
     .ticket-path button {
       min-height: var(--atlas-control-min-size);
-    }
-
-    h3 {
-      font-size: var(--text-xl);
     }
 
     .ticket-identity {
