@@ -1,0 +1,114 @@
+{
+  "blocks": [
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "value": {
+        "es": [
+          "Para una pieza de análisis sobre los resultados electorales de Vox en Cataluña, desarrollé un mapa interactivo con ",
+          {
+            "text": "Svelte",
+            "italic": true
+          },
+          " a partir de datos oficiales que limpié y analicé en ",
+          {
+            "text": "RStudio",
+            "italic": true
+          },
+          ". La visualización permite explorar y comparar los resultados de 2026 y 2023 a escala municipal mediante dos vistas: una centrada en los votos al partido de extrema derecha y otra en las formaciones ganadoras en cada municipio."
+        ],
+        "en": [
+          "For an analysis of Vox’s election results in Catalonia, I developed an interactive map with ",
+          {
+            "text": "Svelte",
+            "italic": true
+          },
+          " using official data that I cleaned and analyzed in ",
+          {
+            "text": "RStudio",
+            "italic": true
+          },
+          ". The visualization lets readers explore and compare the 2026 and 2023 results at the municipal level through two views: one showing votes for the far-right party and another highlighting the winning party in each municipality."
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "src": "vox-catalunya-1.webp",
+      "alt": {
+        "es": "Mapa coroplético de los votos a Vox por municipio en Cataluña en las elecciones de 2026.",
+        "en": "Choropleth map showing votes for Vox by municipality in Catalonia in the 2026 election."
+      },
+      "caption": {
+        "es": "Votos a Vox en Cataluña en 2026, por municipio",
+        "en": "Votes for Vox in Catalonia in 2026, by municipality"
+      }
+    },
+    {
+      "type": "text",
+      "value": {
+        "es": [
+          "Incorporé una vista en paralelo, organizada mediante un ",
+          {
+            "text": "grid",
+            "italic": true
+          },
+          " horizontal, para comparar ambos años. También añadí un ",
+          {
+            "text": "tooltip",
+            "italic": true
+          },
+          " con información detallada de cada municipio y un gráfico de barras apiladas con el total de votos por partido y año."
+        ],
+        "en": [
+          "I added a side-by-side view using a horizontal ",
+          {
+            "text": "grid",
+            "italic": true
+          },
+          " to compare the two years, along with a ",
+          {
+            "text": "tooltip",
+            "italic": true
+          },
+          " providing detailed information for each municipality and a stacked bar chart showing total votes by party and year."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "value": {
+        "es": [
+          "Este proyecto me ayudó a ganar confianza con ",
+          {
+            "text": "Svelte",
+            "italic": true
+          },
+          " y a consolidar lo aprendido durante el desarrollo de este porfolio. También reforzó mi interés por seguir ampliando mis conocimientos de desarrollo web aplicado a la visualización de datos."
+        ],
+        "en": [
+          "This project helped me become more confident working with ",
+          {
+            "text": "Svelte",
+            "italic": true
+          },
+          " and build on what I learned while developing this portfolio. It also strengthened my interest in expanding my web development skills for data visualization."
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "src": "vox-catalunya-2.webp",
+      "alt": {
+        "es": "Mapas coropléticos que comparan el partido ganador en cada municipio de Cataluña en las elecciones de 2026 y 2023.",
+        "en": "Choropleth maps comparing the winning party in each municipality in Catalonia in the 2026 and 2023 elections."
+      },
+      "caption": {
+        "es": "Partido ganador por municipio en Cataluña: comparación entre 2026 y 2023",
+        "en": "Winning party by municipality in Catalonia: a comparison of 2026 and 2023"
+      }
+    }
+  ]
+}

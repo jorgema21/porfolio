@@ -32,7 +32,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "es-burgos-province",
       coordinates: [-3.486451, 41.82459],
-      illustration: "spain/caleruega.svg",
+      illustration: "spain/caleruega.webp",
     },
     {
       id: "es-burgos-briviesca",
@@ -40,7 +40,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "es-burgos-province",
       coordinates: [-3.32315, 42.54993],
-      illustration: "spain/briviesca.svg",
+      illustration: "spain/briviesca.webp",
     },
     {
       id: "es-burgos-poza-de-la-sal",
@@ -48,7 +48,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "es-burgos-province",
       coordinates: [-3.5014, 42.66542],
-      illustration: "spain/poza-de-la-sal.svg",
+      illustration: "spain/poza-de-la-sal.webp",
     },
     {
       id: "es-burgos-quintanabureba",
@@ -70,7 +70,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "es-burgos-province",
       coordinates: [-3.661674, 41.904822],
-      illustration: "spain/cilleruelo-de-arriba.svg",
+      illustration: "spain/cilleruelo-de-arriba.webp",
     },
     {
       id: "es-burgos-banos-de-valdearados",
@@ -78,7 +78,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "es-burgos-province",
       coordinates: [-3.555613, 41.770718],
-      illustration: "spain/banos-de-valdearados.svg",
+      illustration: "spain/banos-de-valdearados.webp",
     },
     {
       id: "es-burgos-villanueva-de-gumiel",
@@ -117,6 +117,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.3585, 48.0794],
+      illustration: "france/colmar.webp",
     },
     {
       id: "fra-gran-este-alto-rin-eguisheim",
@@ -124,6 +125,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.3065, 48.0428],
+      illustration: "france/eguisheim.webp",
     },
     {
       id: "fra-gran-este-alto-rin-riquewihr",
@@ -131,6 +133,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.2975, 48.166],
+      illustration: "france/riquewihr.webp",
     },
     {
       id: "fra-gran-este-alto-rin-kaysersberg",
@@ -138,6 +141,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.2639, 48.1397],
+      illustration: "france/kaysersberg.webp",
     },
     {
       id: "fra-gran-este-alto-rin-turckheim",
@@ -145,6 +149,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.28, 48.0873],
+      illustration: "france/turckheim.webp",
     },
     {
       id: "fra-gran-este-alto-rin-ribeauville",
@@ -152,6 +157,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-alto-rin-province",
       coordinates: [7.3188, 48.1954],
+      illustration: "france/ribeauville.webp",
     },
     {
       id: "fra-gran-este-bajo-rin-province",
@@ -167,6 +173,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "fra-gran-este-bajo-rin-province",
       coordinates: [7.7521, 48.5734],
+      illustration: "france/estrasburgo.webp",
     },
     {
       id: "fra-gran-este-bajo-rin-selestat",
@@ -211,6 +218,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-berlin",
       coordinates: [13.405, 52.52],
+      illustration: "germany/berlin.webp",
     },
     {
       id: "deu-sajonia",
@@ -226,6 +234,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-sajonia",
       coordinates: [13.7373, 51.0504],
+      illustration: "germany/dresde.webp",
     },
     {
       id: "deu-renania-del-norte-westfalia",
@@ -241,6 +250,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-renania-del-norte-westfalia",
       coordinates: [6.9603, 50.9375],
+      illustration: "germany/colonia.webp",
     },
     {
       id: "deu-baviera",
@@ -256,6 +266,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-baviera",
       coordinates: [11.0767, 49.4521],
+      illustration: "germany/nuremberg.webp",
     },
     {
       id: "deu-baden-wurtemberg",
@@ -271,6 +282,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-baden-wurtemberg",
       coordinates: [8.0143, 48.4049],
+      illustration: "germany/gengenbach.webp",
     },
     {
       id: "deu-baden-wurtemberg-ravennaschlucht",
@@ -278,6 +290,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-baden-wurtemberg",
       coordinates: [8.0744, 47.9175],
+      illustration: "germany/ravennaschlucht.webp",
     },
     {
       id: "deu-baden-wurtemberg-friburgo",
@@ -285,6 +298,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "deu-baden-wurtemberg",
       coordinates: [7.8522, 47.999],
+      illustration: "germany/friburgo.webp",
     },
     {
       id: "pol",
@@ -308,6 +322,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "pol-pequena-polonia",
       coordinates: [19.945, 50.0647],
+      illustration: "poland/cracovia.webp",
     },
     {
       id: "pol-mazovia",
@@ -323,6 +338,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "pol-mazovia",
       coordinates: [21.0122, 52.2297],
+      illustration: "poland/varsovia.webp",
     },
     {
       id: "pol-pomerania",
@@ -338,6 +354,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "pol-pomerania",
       coordinates: [18.6466, 54.352],
+      illustration: "poland/gdansk.webp",
     },
     {
       id: "aut",
@@ -361,6 +378,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "aut-viena",
       coordinates: [16.3738, 48.2082],
+      illustration: "austria/viena.webp",
     },
     {
       id: "cze",
@@ -384,6 +402,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "cze-praga",
       coordinates: [14.4378, 50.0755],
+      illustration: "czech republic/praga.webp",
     },
     {
       id: "hun",
@@ -407,6 +426,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "hun-budapest",
       coordinates: [19.0402, 47.4979],
+      illustration: "hungary/budapest.webp",
     },
     {
       id: "dnk",
@@ -430,6 +450,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "dnk-region-capital",
       coordinates: [12.5683, 55.6761],
+      illustration: "denmark/copenhague.webp",
     },
     {
       id: "nor",
@@ -453,6 +474,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "nor-hordaland",
       coordinates: [5.3221, 60.3913],
+      illustration: "norway/bergen.webp",
     },
     {
       id: "est",
@@ -476,6 +498,7 @@ export const travelAtlasDataset: AtlasDataset = {
       type: "municipality",
       parentId: "est-harju",
       coordinates: [24.7536, 59.437],
+      illustration: "estonia/tallin.webp",
     },
   ],
 

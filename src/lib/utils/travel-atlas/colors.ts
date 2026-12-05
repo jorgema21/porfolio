@@ -18,9 +18,8 @@ const countryColors: Readonly<Partial<Record<string, string>>> = {
 };
 
 const tones = [
-  0, 0.68, -0.52, 0.33, -0.27, 0.51, -0.40, 0.16,
-  0.74, -0.62, 0.43, -0.14, 0.24, -0.34, 0.59, -0.46,
-  0.08, -0.07, 0.38, -0.20, 0.56, -0.57, 0.63, 0.28,
+  0, 0.68, -0.52, 0.33, -0.27, 0.51, -0.4, 0.16, 0.74, -0.62, 0.43, -0.14, 0.24,
+  -0.34, 0.59, -0.46, 0.08, -0.07, 0.38, -0.2, 0.56, -0.57, 0.63, 0.28,
 ] as const;
 
 function hashId(id: string): number {
@@ -33,7 +32,9 @@ function hashId(id: string): number {
 }
 
 function rgb(color: string): [number, number, number] {
-  return [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16)) as [number, number, number];
+  return [1, 3, 5].map((offset) =>
+    Number.parseInt(color.slice(offset, offset + 2), 16),
+  ) as [number, number, number];
 }
 
 function hex(channels: readonly number[]): string {
@@ -42,17 +43,28 @@ function hex(channels: readonly number[]): string {
 
 function mix(base: string, tone: number): string {
   const target = tone < 0 ? 0 : 255;
-  return hex(rgb(base).map((channel) => channel + (target - channel) * Math.abs(tone)));
+  return hex(
+    rgb(base).map((channel) => channel + (target - channel) * Math.abs(tone)),
+  );
 }
 
 function fallbackColor(id: string, attempt: number): string {
-  const hue = ((hashId(id) % 360 + attempt * 137) % 360) / 60;
+  const hue = (((hashId(id) % 360) + attempt * 137) % 360) / 60;
   const chroma = 0.48;
   const x = chroma * (1 - Math.abs((hue % 2) - 1));
   const m = 0.36 - chroma / 2;
-  const channels = hue < 1 ? [chroma, x, 0] : hue < 2 ? [x, chroma, 0]
-    : hue < 3 ? [0, chroma, x] : hue < 4 ? [0, x, chroma]
-    : hue < 5 ? [x, 0, chroma] : [chroma, 0, x];
+  const channels =
+    hue < 1
+      ? [chroma, x, 0]
+      : hue < 2
+        ? [x, chroma, 0]
+        : hue < 3
+          ? [0, chroma, x]
+          : hue < 4
+            ? [0, x, chroma]
+            : hue < 5
+              ? [x, 0, chroma]
+              : [chroma, 0, x];
   return hex(channels.map((channel) => (channel + m) * 255));
 }
 
@@ -82,7 +94,10 @@ function nationalColor(index: AtlasIndex, country: AtlasPlace): string {
   return fallbackColor(key, 0);
 }
 
-export function getAtlasPlaceColor(index: AtlasIndex, place: AtlasPlace): string {
+export function getAtlasPlaceColor(
+  index: AtlasIndex,
+  place: AtlasPlace,
+): string {
   let country: AtlasPlace | undefined = place;
   while (country && country.parentId !== null) {
     country = index.places.get(country.parentId);
@@ -108,5 +123,6 @@ export function getAtlasLabelColor(background: string): "#000000" | "#FFFFFF" {
   });
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05)
-    ? "#000000" : "#FFFFFF";
+    ? "#000000"
+    : "#FFFFFF";
 }

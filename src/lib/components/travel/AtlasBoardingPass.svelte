@@ -43,7 +43,8 @@
   let previousPlaceId: string | null | undefined;
 
   const villageIllustrations: Readonly<Partial<Record<string, string>>> = {
-    ESP: "spain/village.svg",
+    ESP: "spain/pueblo-espanol.webp",
+    FRA: "france/alsacia.webp",
   };
 
   let illustrationPath = $derived(

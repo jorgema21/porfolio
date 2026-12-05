@@ -91,6 +91,7 @@ export const infographics: Record<"es" | "en", InfographicsDict> = {
       sty_forbes: "Forbes (Storydata)",
       sty_construnews: "Construnews (Storydata)",
       sty_reuters: "Reuters (Storydata)",
+      sty_critic: "El Crític (Storydata)",
       dataista: "Dataista",
       github: "GitHub",
       linkedin: "LinkedIn",

@@ -2,10 +2,26 @@ import type { HomeProject } from "../projects.js";
 
 export const infographicProjects = [
   {
-    id: "info41",
+    id: "info45",
     category: "infografia",
     homeVisible: true,
-    homeSlot: "D1",
+    homeSlot: "A1",
+    slug: "vox-catalunya",
+    image: "/images/projects/vox-catalunya-ip.webp",
+    featured: true,
+    title: {
+      es: "Vox crece en Cataluña en las elecciones generales del 29N",
+      en: "Far Right Party Rise in Catalonia at National Elections",
+    },
+    description: {
+      es: "Mapa interactivo con los resultados del partido de extrema derecha por municipio catalán y su contexto con el resto de grupos, para los años 2026 y 2023",
+      en: "Interactive map of Vox results by catalan territory, year and its context with the rest of groups",
+    },
+  },
+  {
+    id: "info41",
+    category: "infografia",
+    homeVisible: false,
     slug: "vehiculos-autonomos",
     image: "/images/projects/vehiculos-autonomos-ip.webp",
     title: {
@@ -21,7 +37,7 @@ export const infographicProjects = [
     id: "info38",
     category: "infografia",
     homeVisible: true,
-    homeSlot: "B3",
+    homeSlot: "D1",
     featured: true,
     slug: "vivienda-cara-europa",
     image: "/images/projects/vivienda-cara-europa-ip.webp",
@@ -39,7 +55,7 @@ export const infographicProjects = [
     slug: "implantacion-teletrabajo",
     category: "infografia",
     homeVisible: true,
-    homeSlot: "A1",
+    homeSlot: "B1",
     title: {
       es: "El teletrabajo: una nueva opción de producción laboral en España",
       en: "Remote Work in Spain: A New Way of Working",
@@ -87,7 +103,7 @@ export const infographicProjects = [
     slug: "digital-news-report-2026",
     category: "infografia",
     homeVisible: true,
-    homeSlot: "B1",
+    homeSlot: "B2",
     featured: true,
     title: {
       es: "Digital News Report 2026: La situación de los medios de comunicación en el mundo y su consumo",
@@ -123,7 +139,7 @@ export const infographicProjects = [
     slug: "tren-contrastes",
     category: "infografia",
     homeVisible: true,
-    homeSlot: "B2",
+    homeSlot: "B3",
     featured: true,
     title: {
       es: "La España a dos velocidades: el mapa de la desigualdad en el acceso al tren",
