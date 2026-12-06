@@ -1,11 +1,11 @@
 export const contact = {
   es: {
     title: "Hablemos",
-    text: "Estoy disponible para nuevas colaboraciones, trabajos de visualización de datos y redacción de reportajes de estilo de vida y maternidad.",
+    text: "Estoy abierto a nuevas colaboraciones con medios de comunicación, marcas y otros profesionales.",
 
-    subtitle: "¿Tienes una historia en mente?",
+    subtitle: "Propuestas y colaboraciones",
     description:
-      "Si buscas dar forma a un proyecto visual con análisis y visualización de datos con enfoque periodístico, redacción de temas de psicología cotidiana o simplemente quieres ponerte en contacto, charlemos por email o por LinkedIn.",
+      "Si necesitas desarrollar un proyecto de periodismo de datos, infografía o desarrollo web, buscas un periodista para la redacción de reportajes sobre estilo de vida, maternidad o viajes, o simplemente quieres ponerte en contacto conmigo, puedes hacerlo por correo electrónico o LinkedIn.",
 
     location: "Madrid, España | Remoto",
     cta: "Escríbeme por email",
@@ -13,11 +13,11 @@ export const contact = {
 
   en: {
     title: "Let's Talk",
-    text: "I am available for new collaborations, data visualization projects, and feature writing on lifestyle and parenting.",
+    text: "I'm open to new collaborations with media outlets, brands and other professionals.",
 
-    subtitle: "Have a story in mind?",
+    subtitle: "Projects and Collaborations",
     description:
-      "Whether you want to shape a visual project combining journalistic data analysis and visualization, need content on everyday psychology, or simply want to connect, let's chat via email or LinkedIn.",
+      "Whether you need help with a data journalism, information graphics or web development project, are looking for a journalist to write features on lifestyle, parenting or travel, or simply want to get in touch, you can reach me by email or LinkedIn.",
 
     location: "Madrid, Spain | Remote",
     cta: "Send me an email",

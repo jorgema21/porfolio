@@ -64,7 +64,18 @@
       aria-pressed={info.filters.onlyFeatured}
       onclick={() => (info.filters.onlyFeatured = !info.filters.onlyFeatured)}
     >
-      <span class="star-icon">⭐</span>
+      <svg
+        class="star-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2.5 15 8.6 21.7 9.6 16.9 14.3 18 21
+       12 17.8 6 21 7.1 14.3 2.3 9.6 9 8.6Z"
+        />
+      </svg>
       {info.filters.onlyFeatured
         ? t.infographics.featured.toggleShowAll
         : t.infographics.featured.toggleFeaturedOnly}
@@ -235,8 +246,10 @@
   }
 
   .star-icon {
-    display: inline-block;
-    font-size: var(--text-base);
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    display: block;
   }
 
   .toolbar button.sort-dir {

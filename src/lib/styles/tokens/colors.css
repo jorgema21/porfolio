@@ -19,9 +19,9 @@
 
   --overlay-gradient: linear-gradient(
     to top,
-    oklch(0% 0 0 / 85%),
-    oklch(0% 0 0 / 40%) 50%,
-    transparent 100%
+    oklch(0% 0 0 / 90%) 0%,
+    oklch(0% 0 0 / 75%) 20%,
+    transparent 55%
   );
   --overlay-text-color: oklch(100% 0 0);
 

@@ -17,6 +17,7 @@ type AboutDict = {
   travel: string;
   skillsTitle: string;
   languagesTitle: string;
+  availability: string;
   cta: string;
 
   aria: {
@@ -33,31 +34,31 @@ export const about: Record<"es" | "en", AboutDict> = {
         text: "Soy periodista e infografista independiente, especializado en ",
       },
       {
-        text: "visualización de datos, periodismo visual y contenidos de estilo de vida y maternidad y viajes.",
+        text: "visualización de datos, periodismo visual y reportajes sobre estilo de vida, maternidad y viajes.",
         bold: true,
       },
     ],
 
     focus: [
       {
-        text: "Trabajo de manera independiente, tanto por mi cuenta como en equipo, y colaboro con medios de comunicación y marcas para crear ",
+        text: "Desde abril de 2024 trabajo por cuenta propia, colaborando con medios de comunicación y marcas tanto en proyectos individuales como en equipo. ",
       },
       {
-        text: "historias claras, rigurosas y de impacto. Me interesa explorar fenómenos sociales y temas de actualidad a través de los datos, ",
+        text: "Me interesa analizar fenómenos sociales y explicar temas de actualidad a través de los datos. ",
       },
       {
-        text: "así como investigar cómo influye la psicología en la vida cotidiana, especialmente en el ámbito de la crianza y las familias. ",
+        text: "En mis reportajes sobre estilo de vida y maternidad exploro la influencia de la psicología en la vida cotidiana, las relaciones personales y las dinámicas familiares. ",
       },
       {
-        text: "También disfruto descubriendo lugares y contando las historias que hay detrás de ellos.",
+        text: "También escribo sobre viajes, con especial interés por la historia, la cultura y la identidad de los lugares.",
       },
     ],
 
     timelineTitle: "Mi trayectoria",
     timelineDesc:
-      "Desplázate para descubrir mi trayectoria, consulta el resumen o utiliza el botón inferior para ir directamente al final.",
+      "Un recorrido por las principales etapas de mi trayectoria profesional, desde mis años de formación hasta mi trabajo como periodista independiente.",
 
-    miniTimelineTitle: "Ver resumen rápido",
+    miniTimelineTitle: "Resumen rápido",
     miniTimeline: [
       "Periodismo en Valladolid (sep. 2017-jul. 2021)",
       "Erasmus en Bérgamo (sep. 2019-jul. 2020)",
@@ -73,6 +74,7 @@ export const about: Record<"es" | "en", AboutDict> = {
     travel: "Viajes",
     skillsTitle: "Herramientas que uso",
     languagesTitle: "Idiomas que hablo",
+    availability: "Abierto a colaboraciones",
     cta: "Disponible para proyectos de infografía y datos, así como para colaboraciones de estilo de vida, maternidad y viajes",
     aria: {
       languagesSelector: "Seleccionar idioma",
@@ -87,29 +89,29 @@ export const about: Record<"es" | "en", AboutDict> = {
         text: "I'm a freelance journalist and information designer specializing in ",
       },
       {
-        text: "data visualization, visual journalism, and lifestyle, parenting and travel journalism.",
+        text: "data visualization, visual journalism, and feature writing on lifestyle, parenting and travel.",
         bold: true,
       },
     ],
 
     focus: [
       {
-        text: "I work independently and as part of a team, collaborating with media outlets and brands to create ",
+        text: "I've been working freelance since April 2024, collaborating with media outlets and brands on both individual and team projects. ",
       },
       {
-        text: "clear, accurate, and compelling stories. I'm particularly interested in exploring social issues and current events through data, ",
+        text: "I'm interested in analyzing social phenomena and explaining current affairs through data. ",
       },
       {
-        text: "as well as examining how psychology shapes everyday life, especially for parents and families. ",
+        text: "In my lifestyle and parenting features, I explore how psychology shapes everyday life, personal relationships and family dynamics. ",
       },
       {
-        text: "I also enjoy discovering places and telling the stories behind them.",
+        text: "I also write about travel, with a particular interest in the history, culture and identity of places.",
       },
     ],
 
     timelineTitle: "My Career Journey",
     timelineDesc:
-      "Scroll down to explore my career journey, check the summary, or use the button below to jump straight to the end.",
+      "A look at the main stages of my career, from my years of education and training to my work as a freelance journalist.",
 
     miniTimelineTitle: "Quick Overview",
     miniTimeline: [
@@ -127,6 +129,7 @@ export const about: Record<"es" | "en", AboutDict> = {
     travel: "Travel",
     skillsTitle: "Tools I Use",
     languagesTitle: "Languages I Speak",
+    availability: "Open to collaborations",
     cta: "Available for data visualization and information graphics projects, as well as lifestyle, parenting and travel journalism collaborations",
     aria: {
       languagesSelector: "Select language",

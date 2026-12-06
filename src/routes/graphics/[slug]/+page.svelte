@@ -10,6 +10,7 @@
   import { infographics as infographicsI18n } from "#lib/i18n/dictionaries/infographics.i18n.js";
   import RichText from "#lib/components/writing/RichText.svelte";
   import type { InfographicRuntime } from "#lib/types/project.types.js";
+  import ProjectMetaIcon from "#lib/components/icons/ProjectMetaIcon.svelte";
 
   let { data }: { data: { project: InfographicRuntime } } = $props();
 
@@ -130,8 +131,16 @@
         <div class="meta-colabs">
           {#if colab?.tipo}
             <span class="tag">
-              {t.metaarticle.colaboracion[colab.tipo as "solo" | "equipo"] ??
-                colab.tipo}
+              {#if colab.tipo === "equipo"}
+                <ProjectMetaIcon name="team" />
+              {:else if colab.tipo === "solo"}
+                <ProjectMetaIcon name="solo" />
+              {/if}
+
+              <span>
+                {t.metaarticle.colaboracion[colab.tipo as "solo" | "equipo"] ??
+                  colab.tipo}
+              </span>
             </span>
           {/if}
 
@@ -140,7 +149,7 @@
 
             {#if role}
               <span class="tag" title={role.label[langSignal.current]}>
-                <span>{role.icon}</span>
+                <ProjectMetaIcon name={role.icon} />
                 <span>{role.label[langSignal.current]}</span>
               </span>
             {/if}

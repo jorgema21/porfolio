@@ -1,7 +1,7 @@
 export const layout = {
   es: {
     nav: {
-      my_portfolio: "Mi Porfolio",
+      my_portfolio: "Jorge Marzo | Porfolio",
       home: "Inicio",
       graphics: "Infografías",
       lifestyle: "Estilo de vida",
@@ -47,7 +47,7 @@ export const layout = {
 
   en: {
     nav: {
-      my_portfolio: "My Portfolio",
+      my_portfolio: "Jorge Marzo | Portfolio",
       home: "Home",
       graphics: "Graphics",
       lifestyle: "Lifestyle",

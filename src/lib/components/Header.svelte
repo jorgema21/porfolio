@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { asset, resolve } from "$app/paths";
+  import { resolve } from "$app/paths";
   import { t, langSignal, toggleLang } from "#lib/i18n/index.svelte.js";
   import { fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
@@ -7,7 +7,7 @@
   const navItems = [
     { href: resolve("/graphics"), key: "graphics" },
     { href: resolve("/lifestyle"), key: "lifestyle" },
-        { href: resolve("/travel"), key: "travel" },
+    { href: resolve("/travel"), key: "travel" },
     { href: resolve("/parenting"), key: "parenting" },
     { href: resolve("/about-me"), key: "about-me" },
     { href: resolve("/contact"), key: "contact" },
@@ -76,27 +76,40 @@
   {/if}
 
   {#if visible >= 3}
-    <button
-      type="button"
+    <div
       class="lang-switch"
-      onclick={toggleLang}
-      aria-label={langSignal.current === "es"
-        ? t.layout.langSwitch.labelToEn
-        : t.layout.langSwitch.labelToEs}
-      aria-pressed={langSignal.current === "en"}
+      role="group"
+      aria-label={langSignal.current === "es" ? "Idioma" : "Language"}
       in:fly={{ ...flyIn, delay: 150 }}
     >
-      <img
-        src={langSignal.current === "es"
-          ? asset("images/flags/us.svg")
-          : asset("images/flags/es.svg")}
-        alt=""
-        aria-hidden="true"
-        width="20"
-        height="20"
-        style="display: inline-block; vertical-align: middle;"
-      />
-    </button>
+      <button
+        type="button"
+        class:active={langSignal.current === "es"}
+        aria-label="Español"
+        aria-pressed={langSignal.current === "es"}
+        lang="es"
+        onclick={() => {
+          if (langSignal.current !== "es") toggleLang();
+        }}
+      >
+        ES
+      </button>
+
+      <span class="lang-separator" aria-hidden="true">/</span>
+
+      <button
+        type="button"
+        class:active={langSignal.current === "en"}
+        aria-label="English"
+        aria-pressed={langSignal.current === "en"}
+        lang="en"
+        onclick={() => {
+          if (langSignal.current !== "en") toggleLang();
+        }}
+      >
+        EN
+      </button>
+    </div>
   {/if}
 
   {#if mobileOpen}
@@ -149,7 +162,6 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-
     gap: clamp(var(--space-2), 1.5vw, var(--space-8));
     white-space: nowrap;
   }
@@ -186,32 +198,42 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--space-2);
+    gap: var(--space-1);
     margin-left: var(--space-4);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    background: none;
+    white-space: nowrap;
+  }
+
+  .lang-switch button {
+    padding: var(--space-1);
+    border: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-muted);
     cursor: pointer;
-    transition:
-      border-color var(--transition-fast),
-      background var(--transition-fast),
-      transform var(--transition-fast);
+    transition: color var(--transition-fast);
   }
 
-  .lang-switch:hover {
-    border-color: var(--color-border);
-    background: var(--bg-soft);
-    transform: var(--hover-lift);
+  .lang-switch button.active {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .lang-switch img {
-    width: 20px;
-    border-radius: var(--radius-full);
-    transition: transform var(--transition-fast);
+  .lang-switch button:hover {
+    color: var(--color-text);
   }
 
-  .lang-switch:hover img {
-    transform: scale(1.15);
+  .lang-switch button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  .lang-separator {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
   }
 
   .hamburger {
@@ -240,9 +262,11 @@
   .hamburger span:nth-child(1) {
     top: 10px;
   }
+
   .hamburger span:nth-child(2) {
     top: 16px;
   }
+
   .hamburger span:nth-child(3) {
     top: 22px;
   }
@@ -276,25 +300,30 @@
     background: var(--color-white);
     border-bottom: var(--border-1);
   }
+
   @media (max-width: 860px) {
     .site-header {
       display: grid;
-      grid-template-columns: 40px 1fr 40px;
+      grid-template-columns: 64px minmax(0, 1fr) 64px;
       padding: var(--space-4);
       margin-bottom: var(--space-6);
     }
+
     .logo {
       justify-self: center;
       font-size: var(--text-lg);
     }
+
     .desktop-nav {
       display: none;
     }
+
     .lang-switch {
       justify-self: end;
       margin-left: 0;
-      padding: var(--space-1);
+      gap: 0;
     }
+
     .hamburger {
       display: block;
     }

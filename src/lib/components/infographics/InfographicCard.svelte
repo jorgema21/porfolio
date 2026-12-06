@@ -63,7 +63,18 @@
     />
 
     {#if project.featured}
-      <span class="badge-featured" aria-hidden="true">⭐</span>
+      <span class="badge-featured" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            d="M12 2.5 15 8.6 21.7 9.6 16.9 14.3 18 21
+               12 17.8 6 21 7.1 14.3 2.3 9.6 9 8.6Z"
+          />
+        </svg>
+      </span>
     {/if}
 
     <div class="card-overlay">
@@ -133,14 +144,20 @@
     right: var(--space-3);
     backdrop-filter: blur(4px);
     background-color: var(--color-muted);
+    color: var(--color-white);
     width: 30px;
     height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-full);
-    font-size: var(--text-sm);
     z-index: 3;
+  }
+
+  .badge-featured svg {
+    width: 18px;
+    height: 18px;
+    display: block;
   }
 
   .infographics-card .card-overlay {

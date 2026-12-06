@@ -40,7 +40,7 @@
 
   <section class="about-section about-cta">
     <div class="about-cta__content">
-      <span class="about-cta__eyebrow">Open to work</span>
+      <span class="about-cta__eyebrow"><span class="about-cta__eyebrow">{t.about.availability}</span></span>
       <p class="about-cta__text">{t.about.cta}</p>
     </div>
   </section>

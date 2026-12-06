@@ -11,6 +11,7 @@
   import { fade, scale } from "svelte/transition";
   import type { Lang } from "../../../routes/graphics/infographics.svelte";
   import { t } from "#lib/i18n/index.svelte.js";
+  import ProjectMetaIcon from "#lib/components/icons/ProjectMetaIcon.svelte";
 
   function activateModal(node: HTMLDialogElement) {
     const previousFocus = document.activeElement;
@@ -107,7 +108,14 @@
 
           {#if preview.project.colaboracion}
             <span>·</span>
-            <span>
+
+            <span class="preview-colaboration">
+              <ProjectMetaIcon
+                name={preview.project.colaboracion.tipo === "equipo"
+                  ? "team"
+                  : "solo"}
+              />
+
               {preview.project.colaboracion.tipo === "equipo"
                 ? t.metaarticle.colaboracion.equipo
                 : t.metaarticle.colaboracion.solo}
@@ -188,6 +196,12 @@
     overflow: hidden;
     border-radius: var(--radius-lg);
     background-color: var(--blue-100);
+  }
+
+  .preview-colaboration {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
   }
 
   .preview-image {
