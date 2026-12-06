@@ -3,7 +3,7 @@
   import { langSignal } from "#lib/i18n/lang.svelte.js";
 
   const year = new Date().getFullYear();
-  const lastUpdated = "2026-11-02";
+  const lastUpdated = "2026-12-06";
 
   const formattedDate = $derived(
     new Intl.DateTimeFormat(langSignal.current === "es" ? "es-ES" : "en-US", {

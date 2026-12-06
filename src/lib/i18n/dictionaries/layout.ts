@@ -35,7 +35,7 @@ export const layout = {
     footer: {
       part0: "Porfolio",
       part1: "Última actualización:",
-      part2: "Un porfolio diseñado y desarrollado por xxxxx",
+      part2: "Un porfolio diseñado y desarrollado por Jorge Marzo",
     },
 
     lightbox: {
@@ -81,7 +81,7 @@ export const layout = {
     footer: {
       part0: "Portfolio",
       part1: "Last updated:",
-      part2: "A portfolio designed and developed by xxxxx",
+      part2: "A portfolio designed and developed by Jorge Marzo",
     },
 
     lightbox: {
