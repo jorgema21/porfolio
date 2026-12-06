@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`gender`,usos:[{es:`Desarrollo web`,en:`Web development`},{es:`Visualización`,en:`Visualization`}],colaboracion:{tipo:`equipo`,rol:[`graficos`,`texto`,`desarrollo`]},tools:[`Code`,`Svelte`],date:`2025-11-20`,mediumKey:`dataista`,url:`https://candidatas.dataista.studio/`};export{t as n,n as t};

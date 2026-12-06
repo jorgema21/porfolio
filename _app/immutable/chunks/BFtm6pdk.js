@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`economy`,usos:[{es:`Mapas`,en:`Maps`},{es:`Datos`,en:`Data`},{es:`Visualización`,en:`Visualization`}],colaboracion:{tipo:`solo`,rol:[`graficos`,`texto`]},tools:[`RStudio`,`Illustrator`,`InDesign`],date:`2026-08-01`,mediumKey:`sty_forbes`,url:`#`};export{t as n,n as t};

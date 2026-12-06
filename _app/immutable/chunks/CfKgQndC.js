@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`national`,usos:[{es:`Mapas`,en:`Maps`},{es:`Datos`,en:`Data`}],colaboracion:{tipo:`solo`,rol:[`graficos`]},tools:[`GoogleSheets`,`Flourish`,`RStudio`],date:`2024-10-31`,mediumKey:`a14`,url:`https://www.articulo14.es/actualidad/espana-se-paraliza-por-la-dana-20241031.html`};export{t as n,n as t};

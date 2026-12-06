@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`miscellaneous`,usos:[{es:`Visualización`,en:`Visualization`}],colaboracion:{tipo:`equipo`,rol:[`graficos`]},tools:[`Datawrapper`,`GoogleSheets`],date:`2026-06-16`,mediumKey:`sty_reuters`,url:`https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026`};export{t as n,n as t};

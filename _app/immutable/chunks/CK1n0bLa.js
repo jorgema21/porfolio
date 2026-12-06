@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`sports`,usos:[{es:`Datos`,en:`Data`},{es:`Visualización`,en:`Visualization`}],colaboracion:{tipo:`solo`,rol:[`graficos`]},tools:[`RStudio`,`Illustrator`,`Photoshop`],date:`2023-08-20`,mediumKey:`elpais`,url:``};export{t as n,n as t};

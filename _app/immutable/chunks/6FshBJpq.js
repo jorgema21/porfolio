@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";var t=e({default:()=>n}),n={apartado:`miscellaneous`,usos:[{es:`Datos`,en:`Data`},{es:`Visualización`,en:`Visualization`},{es:`Mapas`,en:`Maps`}],colaboracion:{tipo:`solo`,rol:[`graficos`,`texto`]},tools:[`GoogleSheets`,`Flourish`,`Illustrator`,`RStudio`],date:`2025-05-05`,mediumKey:`linkedin`,url:`#`};export{t as n,n as t};
