@@ -227,14 +227,8 @@
       "type": "image",
       "src": "30daychartchallenge-6.webp",
       "alt": {
-        "es": [
-          "Dos áreas polares: una que muestra los premios nobel de mujeres por década y categoría; otro que muestra ",
-          "los premios por década y género"
-        ],
-        "en": [
-          "Two polar areas: one showing Nobel prizes won by women by decade and category; the other showing ",
-          "prizes by decade and gender"
-        ]
+        "es": "Dos gráficos de área polar. El primero muestra los premios Nobel concedidos a mujeres por década y categoría. El segundo muestra los premios por década y género.",
+        "en": "Two polar area charts. The first shows Nobel Prizes awarded to women by decade and category. The second shows prizes by decade and gender."
       },
       "caption": {
         "es": "Las mujeres en los premios Nobel | Por década y categoría | Por década y género",

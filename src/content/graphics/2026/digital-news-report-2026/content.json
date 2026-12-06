@@ -75,13 +75,8 @@
         "en": "Scatter plot mapping media influence against news trust levels by country."
       },
       "caption": {
-        "es": [
-          "Distribución del efecto neto de las noticias en la vida de un país frente al porcentaje que confía ",
-          "en las noticias"
-        ],
-        "en": [
-          "Distribution of the net impact of news on national life plotted against news trust percentages"
-        ]
+        "es": "Distribución del efecto neto de las noticias en la vida de un país frente al porcentaje que confía en las noticias",
+        "en": "Distribution of the net impact of news on national life plotted against news trust percentages"
       }
     },
     {

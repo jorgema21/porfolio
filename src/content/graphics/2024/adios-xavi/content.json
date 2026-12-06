@@ -37,10 +37,7 @@
       "type": "image",
       "src": "adios-xavi-0.webp",
       "alt": {
-        "es": [
-          "Scatterplot con la relación entre puntos por partido y entrenadores del FC Barcelona, destacando el rendimiento de Xavi antes y después de ",
-          "anunciar su salida."
-        ],
+        "es": "Gráfico de dispersión que compara a los entrenadores del FC Barcelona por puntos por partido y destaca el rendimiento de Xavi antes y después de anunciar su salida.",
         "en": "Scatterplot comparing Barcelona managers by points per match, highlighting Xavi's performance before and after announcing his departure."
       },
       "caption": {
