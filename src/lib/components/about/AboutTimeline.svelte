@@ -1,6 +1,7 @@
 <script lang="ts">
   import { timeline } from "#lib/data/about/timeline.data.js";
   import { t } from "#lib/i18n/index.svelte.js";
+  import { prefersReducedMotion } from "svelte/motion";
 
   let container = $state<HTMLElement | null>(null);
   let progress = $state(0);
@@ -106,13 +107,9 @@
     const maximumScroll =
       document.documentElement.scrollHeight - window.innerHeight;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     window.scrollTo({
       top: clamp(targetPosition, 0, maximumScroll),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+      behavior: prefersReducedMotion.current ? "auto" : "smooth",
     });
   };
 
@@ -411,7 +408,7 @@
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-      animation: pulse-arrow 2s infinite ease-in-out;
+      animation: pulse-arrow 2s 2 ease-in-out;
     }
 
     &:focus-visible {
@@ -497,8 +494,20 @@
     .timeline-branch,
     .timeline-card,
     .timeline-skip-btn {
-      transition-duration: 0.01ms;
-      transition-delay: 0ms;
+      transition: none;
+    }
+
+    .timeline-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-progress {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .timeline-branch {
+      transform: scaleX(1);
     }
 
     .timeline-skip-btn svg {

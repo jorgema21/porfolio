@@ -4,21 +4,22 @@
   import { slide } from "svelte/transition";
   import { t } from "#lib/i18n/index.svelte.js";
   import type { Skill, SkillId } from "#lib/data/about/skills.data.js";
+  import { prefersReducedMotion } from "svelte/motion";
 
   type SkillLevelKey =
-    "advanced" |
-    "proficient" |
-    "intermediate" |
-    "learning" |
-    "nextup";
+    | "advanced"
+    | "proficient"
+    | "intermediate"
+    | "learning"
+    | "nextup";
 
   const {
-  skill,
-  index
-}: {
-  skill: Skill;
-  index: number;
-} = $props();
+    skill,
+    index,
+  }: {
+    skill: Skill;
+    index: number;
+  } = $props();
 
   let open = $state(false);
 
@@ -40,36 +41,36 @@
       if (level >= 9) {
         return {
           key: "advanced",
-          label: t.skillLevels.advanced
+          label: t.skillLevels.advanced,
         };
       }
 
       if (level >= 7) {
         return {
           key: "proficient",
-          label: t.skillLevels.proficient
+          label: t.skillLevels.proficient,
         };
       }
 
       if (level >= 5) {
         return {
           key: "intermediate",
-          label: t.skillLevels.intermediate
+          label: t.skillLevels.intermediate,
         };
       }
 
-    if (level >= 3) {
+      if (level >= 3) {
         return {
           key: "learning",
-          label: t.skillLevels.learning
+          label: t.skillLevels.learning,
         };
-    }
+      }
 
       return {
         key: "nextup",
-        label: t.skillLevels.nextup
+        label: t.skillLevels.nextup,
       };
-    }
+    },
   );
 </script>
 
@@ -113,10 +114,7 @@
 
     <div class="skill-bar" aria-hidden="true">
       {#each { length: 10 } as _, i (i)}
-        <span
-          class="segment"
-          class:filled={i < skill.level}
-        ></span>
+        <span class="segment" class:filled={i < skill.level}></span>
       {/each}
     </div>
 
@@ -128,20 +126,16 @@
       {skill.level}/10
     </span>
 
-    <span
-      class="chevron"
-      class:open
-      aria-hidden="true"
-    >
-      +
-    </span>
+    <span class="chevron" class:open aria-hidden="true"> + </span>
   </button>
 
   {#if open}
     <div
       id={detailsId}
       class="skill-details"
-      transition:slide
+      transition:slide={{
+        duration: prefersReducedMotion.current ? 0 : 400,
+      }}
     >
       <p class="skill-description">
         {content.description}
@@ -159,29 +153,29 @@
 </div>
 
 <style>
-.skill {
-  position: relative;
-  border-top: var(--border-1);
-  transition:
-    background var(--transition),
-    border-color var(--transition);
-
-  &.no-top-border {
-    border-top: 0;
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 2px;
-    opacity: 0;
-    transform: scaleY(0.4);
-    transform-origin: center;
-    pointer-events: none;
+  .skill {
+    position: relative;
+    border-top: var(--border-1);
     transition:
-      opacity 700ms var(--ease-out),
-      transform 700ms var(--ease-out);
+      background var(--transition),
+      border-color var(--transition);
+
+    &.no-top-border {
+      border-top: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2px;
+      opacity: 0;
+      transform: scaleY(0.4);
+      transform-origin: center;
+      pointer-events: none;
+      transition:
+        opacity 700ms var(--ease-out),
+        transform 700ms var(--ease-out);
     }
   }
 
@@ -360,10 +354,7 @@
 
   .skill-details {
     max-width: 72ch;
-    padding: 0
-      0
-      var(--space-6)
-      calc(var(--space-8) + var(--space-4));
+    padding: 0 0 var(--space-6) calc(var(--space-8) + var(--space-4));
     font-size: var(--text-sm);
   }
 
@@ -484,8 +475,16 @@
     .skill-logo,
     .segment,
     .chevron {
-      transition-duration: 0.01ms;
-      transition-delay: 0ms;
+      transition: none;
+    }
+
+    .skill::before {
+      transform: none;
+    }
+
+    .skill:is(:hover, :focus-within) .skill-logo,
+    .skill:is(:hover, :focus-within) .segment {
+      transform: none;
     }
   }
 </style>

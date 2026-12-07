@@ -1,5 +1,4 @@
 :root {
-  /* Cartography */
   --atlas-color-ocean: #d8e6eb;
   --atlas-color-land: #f8f6ee;
   --atlas-color-boundary: #8b9699;
@@ -7,18 +6,15 @@
 
   --atlas-color-sphere-shadow: #233c4b;
 
-  /* Layout */
   --atlas-max-width: 1200px;
   --atlas-donut-max-width: var(--content-width);
   --atlas-control-min-size: 44px;
 
-  /* Shadows */
   --atlas-dropdown-shadow: 0 6px 20px rgb(0 0 0 / 8%);
 
   --atlas-globe-shadow:
     0 3px 10px rgb(25 45 55 / 9%), 0 1px 3px rgb(25 45 55 / 5%);
 
-  /* Markers */
   --atlas-color-marker: var(--color-muted);
   --atlas-color-marker-selected: var(--color-text);
   --atlas-marker-inactive-opacity: 0.25;

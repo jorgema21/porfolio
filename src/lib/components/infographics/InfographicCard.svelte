@@ -189,4 +189,14 @@
     text-transform: uppercase;
     color: var(--overlay-text-color);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .infographics-card {
+      transition: none;
+    }
+
+    .infographics-card:hover {
+      transform: none;
+    }
+  }
 </style>

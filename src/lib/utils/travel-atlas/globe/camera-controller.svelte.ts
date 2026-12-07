@@ -221,6 +221,28 @@ export class AtlasGlobeCamera {
     this.handleVisibilityChange();
   };
 
+  syncMotionPreference = (reduced: boolean): void => {
+    if (reduced) {
+      this.pauseAutoRotation();
+      this.stopInertia();
+
+      const current = this.camera.current;
+      const target = this.camera.target;
+
+      if (
+        current.longitude !== target.longitude ||
+        current.latitude !== target.latitude ||
+        current.zoom !== target.zoom
+      ) {
+        this.moveCamera(target, false);
+      }
+
+      return;
+    }
+
+    this.handleVisibilityChange();
+  };
+
   destroy = (): void => {
     document.removeEventListener(
       "visibilitychange",

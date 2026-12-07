@@ -9,6 +9,7 @@
   import { formatDate } from "#lib/utils/formatDate.js";
   import { infographics as infographicsI18n } from "#lib/i18n/dictionaries/infographics.i18n.js";
   import { fade, scale } from "svelte/transition";
+  import { prefersReducedMotion } from "svelte/motion";
   import type { Lang } from "../../../routes/graphics/infographics.svelte";
   import { t } from "#lib/i18n/index.svelte.js";
   import ProjectMetaIcon from "#lib/components/icons/ProjectMetaIcon.svelte";
@@ -60,7 +61,9 @@
       }
     }}
     aria-label={t.infographics.aria.projectPreview}
-    transition:fade={{ duration: 150 }}
+    transition:fade={{
+      duration: prefersReducedMotion.current ? 0 : 150,
+    }}
   >
     <button
       class="preview-backdrop"
@@ -70,7 +73,13 @@
       onclick={closePreview}
     ></button>
 
-    <div class="preview-card" transition:scale={{ duration: 220, start: 0.94 }}>
+    <div
+      class="preview-card"
+      transition:scale={{
+        duration: prefersReducedMotion.current ? 0 : 220,
+        start: 0.94,
+      }}
+    >
       <button
         class="preview-close"
         type="button"
@@ -296,6 +305,17 @@
     .preview-content p {
       font-size: var(--text-sm);
       line-height: var(--lh-base);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preview-close,
+    .preview-link {
+      transition: none;
+    }
+
+    .preview-close:hover {
+      transform: none;
     }
   }
 </style>

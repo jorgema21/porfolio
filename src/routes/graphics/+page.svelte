@@ -7,6 +7,7 @@
   import { flip } from "svelte/animate";
   import { fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
+  import { prefersReducedMotion } from "svelte/motion";
 
   import { t, langSignal } from "#lib/i18n/index.svelte.js";
   import { closePreview } from "#lib/state/infographicPreview.svelte.js";
@@ -73,7 +74,7 @@
       >
         <path
           d="M12 2.5 15 8.6 21.7 9.6 16.9 14.3 18 21
-       12 17.8 6 21 7.1 14.3 2.3 9.6 9 8.6Z"
+             12 17.8 6 21 7.1 14.3 2.3 9.6 9 8.6Z"
         />
       </svg>
       {info.filters.onlyFeatured
@@ -129,8 +130,15 @@
         {#each group.items as project, i (project.id)}
           <div
             class="animated-card"
-            animate:flip={{ duration: 400, easing: cubicOut }}
-            transition:fly={{ y: 10, duration: 200, easing: cubicOut }}
+            animate:flip={{
+              duration: prefersReducedMotion.current ? 0 : 400,
+              easing: cubicOut,
+            }}
+            transition:fly={{
+              y: prefersReducedMotion.current ? 0 : 10,
+              duration: prefersReducedMotion.current ? 0 : 200,
+              easing: cubicOut,
+            }}
           >
             <InfographicCard {project} index={i} />
           </div>
@@ -142,8 +150,15 @@
       {#each info.filtered as project, i (project.id)}
         <div
           class="animated-card"
-          animate:flip={{ duration: 350, easing: cubicOut }}
-          transition:fly={{ y: 8, duration: 200, easing: cubicOut }}
+          animate:flip={{
+            duration: prefersReducedMotion.current ? 0 : 350,
+            easing: cubicOut,
+          }}
+          transition:fly={{
+            y: prefersReducedMotion.current ? 0 : 8,
+            duration: prefersReducedMotion.current ? 0 : 200,
+            easing: cubicOut,
+          }}
         >
           <InfographicCard {project} index={i} />
         </div>
@@ -303,6 +318,19 @@
     .toolbar input,
     .toolbar select {
       font-size: var(--text-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toolbar,
+    .toolbar button.control,
+    .input,
+    .select {
+      transition: none;
+    }
+
+    .toolbar:hover {
+      transform: none;
     }
   }
 </style>

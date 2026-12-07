@@ -231,7 +231,6 @@
     color: var(--color-text);
   }
 
-  /* Real cut-outs at the seam, not circles painted over the paper. */
   @supports (mask-composite: intersect) {
     .boarding-pass {
       mask-image: radial-gradient(

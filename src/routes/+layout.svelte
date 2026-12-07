@@ -9,6 +9,7 @@
   import { langSignal } from "#lib/i18n/lang.svelte.js";
   import { layout } from "#lib/i18n/dictionaries/layout.js";
   import { onMount } from "svelte";
+  import { prefersReducedMotion } from "svelte/motion";
 
   const { children } = $props();
 
@@ -29,14 +30,16 @@
       showScrollTop = false;
       return;
     }
+
     const scrollPercentage = (window.scrollY / totalScrollableDistance) * 100;
+
     showScrollTop = scrollPercentage >= 95;
   };
 
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: prefersReducedMotion.current ? "auto" : "smooth",
     });
   };
 
@@ -44,6 +47,8 @@
     if (browser) {
       document.documentElement.lang = langSignal.current;
       window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
     }
 
     return () => {
@@ -83,7 +88,7 @@
   {/if}
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Portfolio" />
+  <meta property="og:site_name" content="Jorge Marzo" />
   <meta property="og:title" content={t.seo.title} />
   <meta property="og:description" content={t.seo.ogDescription} />
 
@@ -106,18 +111,24 @@
 <button
   class="scroll-top-btn"
   class:visible={showScrollTop}
+  type="button"
   onclick={scrollToTop}
   aria-label={t.scrollToTop}
+  disabled={!showScrollTop}
 >
   <svg
-    xmlns="http://w3.org"
+    xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
     stroke-width="2.5"
     stroke-linecap="round"
-    stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
   >
+    <path d="m18 15-6-6-6 6"></path>
+  </svg>
 </button>
 
 <Footer />
@@ -148,22 +159,32 @@
       transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
       background-color 200ms ease;
   }
+
   .scroll-top-btn svg {
     width: 16px;
     height: 16px;
     transition: transform 200ms ease;
   }
+
   .scroll-top-btn.visible {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
   }
+
   .scroll-top-btn:hover {
     background: var(--color-muted-background, #f9fafb);
   }
+
   .scroll-top-btn:hover svg {
     transform: translateY(-2px);
   }
+
+  .scroll-top-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
   @media (max-width: 768px) {
     .scroll-top-btn {
       bottom: var(--space-4, 16px);
@@ -172,17 +193,31 @@
       height: 36px;
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     :global(*),
     :global(*::before),
     :global(*::after) {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
       scroll-behavior: auto !important;
     }
-    .scroll-top-btn {
-      transition: none !important;
+
+    .scroll-top-btn,
+    .scroll-top-btn.visible {
+      transform: none;
+      transition: none;
+    }
+
+    .scroll-top-btn svg {
+      transition: none;
+    }
+
+    .scroll-top-btn:hover svg {
+      transform: none;
     }
   }
 </style>

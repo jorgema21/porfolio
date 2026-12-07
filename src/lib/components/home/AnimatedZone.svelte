@@ -1,34 +1,13 @@
 <script lang="ts">
   import { asset, resolve } from "$app/paths";
   import type { AssetPath } from "$app/types";
-  import { fly } from "svelte/transition";
-  import { cubicOut } from "svelte/easing";
   import { langSignal, t } from "#lib/i18n/index.svelte.js";
   import type { HomeProject, ProjectCategory } from "#lib/data/projects.js";
   import { homeSlots } from "#lib/data/home-slots.js";
 
   const { items }: { items: HomeProject[] } = $props();
 
-  let visibleCount = $state(2);
-  const baseDelay = 50;
-
-  $effect(() => {
-    if (!items.length) return;
-
-    if (items.length <= 2) {
-      visibleCount = items.length;
-      return;
-    }
-
-    const interval = setInterval(() => {
-      visibleCount += 1;
-      if (visibleCount >= items.length) {
-        clearInterval(interval);
-      }
-    }, baseDelay);
-
-    return () => clearInterval(interval);
-  });
+  const baseDelay = 100;
 
   const getProjectMeta = (project: HomeProject) => {
     const isInfographic = project.category === "infografia";
@@ -55,10 +34,12 @@
   {@const meta = getProjectMeta(project)}
   {@const slot = project.homeSlot ? homeSlots[project.homeSlot] : undefined}
   {@const isCritical = i < 2}
+  {@const shouldAnimate = i > 0}
 
-  {#if slot && (isCritical || i < visibleCount)}
+  {#if slot}
     <a
       class="card {slot.variant}"
+      class:enter={shouldAnimate}
       data-home-slot={project.homeSlot}
       href={meta.href ?? undefined}
       target={meta.isExternal ? "_blank" : undefined}
@@ -69,9 +50,7 @@
       style:--col-span={slot.colSpan}
       style:--row-start={slot.rowStart}
       style:--row-span={slot.rowSpan}
-      in:fly={!isCritical
-        ? { y: 20, duration: 400, easing: cubicOut }
-        : undefined}
+      style:--card-enter-delay={`${i * baseDelay}ms`}
     >
       {#if project.image && slot.variant !== "list"}
         <div class="thumb">
@@ -88,9 +67,9 @@
       {/if}
 
       <div class="content">
-        <span class="category {project.category}"
-          >{t.project.category[project.category as ProjectCategory]}</span
-        >
+        <span class="category {project.category}">
+          {t.project.category[project.category as ProjectCategory]}
+        </span>
         <h2 class="title">{project.title[langSignal.current]}</h2>
 
         {#if project.description}
@@ -127,7 +106,6 @@
 
     border-bottom: none;
 
-    will-change: transform, opacity;
     transition:
       transform var(--transition),
       box-shadow var(--transition),
@@ -146,6 +124,22 @@
       opacity: 0.6;
       cursor: default;
     }
+  }
+
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+
+  .card.enter {
+    animation: card-enter 500ms cubic-bezier(0.333333, 1, 0.666667, 1)
+      var(--card-enter-delay) backwards;
+  }
+
+  .card.enter:focus-visible {
+    animation: none;
   }
 
   @media (min-width: 769px) {
@@ -353,6 +347,29 @@
     .card .description {
       font-size: var(--text-sm);
       max-width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card.enter,
+    .thumb img {
+      animation: none;
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+
+    .card:hover .thumb img {
+      transform: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .card.enter {
+      animation: none;
     }
   }
 </style>

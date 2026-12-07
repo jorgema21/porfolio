@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
+  import { prefersReducedMotion } from "svelte/motion";
 
   import { langSignal, t } from "#lib/i18n/index.svelte.js";
 
@@ -429,6 +430,13 @@
 
       cameraController.destroy();
     };
+  });
+  $effect(() => {
+    const reduced = prefersReducedMotion.current;
+
+    untrack(() => {
+      cameraController.syncMotionPreference(reduced);
+    });
   });
 
   $effect(() => {

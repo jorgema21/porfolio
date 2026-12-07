@@ -1,6 +1,9 @@
 <script lang="ts">
   import { t } from "#lib/i18n/index.svelte.js";
-  import { languages, type LanguageId } from "#lib/data/about/languages.data.js";
+  import {
+    languages,
+    type LanguageId,
+  } from "#lib/data/about/languages.data.js";
 
   const MAX_LEVEL = 10;
 
@@ -132,6 +135,15 @@
         {dict.scale.professional}
       </span>
     </div>
+
+    <ul class="sr-only">
+      {#each activeLanguages as language (language.id)}
+        <li>
+          {dict[language.id].name}:
+          {dict[language.id].levelLabel}
+        </li>
+      {/each}
+    </ul>
   </div>
 </section>
 
@@ -179,6 +191,9 @@
     }
 
     &:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0ms;
       outline: 2px solid var(--blue-500);
       outline-offset: 3px;
     }
@@ -341,8 +356,47 @@
     .language-toggle,
     .language-circle,
     .language-label {
-      transition-duration: 0.01ms;
-      transition-delay: 0ms;
+      opacity: 1;
+      transition: none;
+    }
+
+    .language-toggle,
+    .language-circle {
+      transform: none;
+    }
+
+    .language-label {
+      transform: translateX(-10%) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .language-label {
+        transform: translateY(-50%) rotate(0deg);
+      }
+    }
+  }
+
+  @media (scripting: none) {
+    .language-toggle,
+    .language-circle,
+    .language-label {
+      opacity: 1;
+      transition: none;
+    }
+
+    .language-toggle,
+    .language-circle {
+      transform: none;
+    }
+
+    .language-label {
+      transform: translateX(-10%) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .language-label {
+        transform: translateY(-50%) rotate(0deg);
+      }
     }
   }
 </style>

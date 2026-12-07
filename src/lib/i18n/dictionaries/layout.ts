@@ -25,11 +25,11 @@ export const layout = {
     },
 
     seo: {
-      title: "Porfolio | Infografía, visualización de datos y reportajes",
+      title: "Jorge Marzo | Periodista e infografista",
       description:
-        "Una selección de trabajos de infografía, visualización de datos, periodismo visual y reportajes.",
+        "Porfolio de periodismo de datos, visualización, desarrollo web y reportajes sobre estilo de vida, maternidad y viajes.",
       ogDescription:
-        "Infografías, visualización de datos, periodismo visual y reportajes.",
+        "Porfolio de periodismo de datos, visualización, desarrollo web y reportajes sobre estilo de vida, maternidad y viajes.",
     },
 
     footer: {
@@ -71,11 +71,11 @@ export const layout = {
     },
 
     seo: {
-      title: "Portfolio | Infographics, Data Visualization & Reporting",
+      title: "Jorge Marzo | Journalist & Information Designer",
       description:
-        "A selection of work in infographics, data visualization, visual journalism, and feature reporting.",
+        "Portfolio of data journalism, data visualization, web development and features on lifestyle, parenting and travel.",
       ogDescription:
-        "Infographics, data visualization, visual journalism, and feature reporting.",
+        "Portfolio of data journalism, data visualization, web development and features on lifestyle, parenting and travel.",
     },
 
     footer: {

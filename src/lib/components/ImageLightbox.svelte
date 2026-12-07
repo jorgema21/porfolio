@@ -1,6 +1,7 @@
 <script lang="ts">
   import { lightbox, closeLightbox } from "#lib/state/lightbox.svelte.js";
   import { fade, scale } from "svelte/transition";
+  import { prefersReducedMotion } from "svelte/motion";
   import { t } from "#lib/i18n/index.svelte.js";
 
   function activateModal(node: HTMLDialogElement) {
@@ -39,7 +40,9 @@
       }
     }}
     aria-label={t.layout.lightbox.enlargedImage}
-    transition:fade={{ duration: 150 }}
+    transition:fade={{
+      duration: prefersReducedMotion.current ? 0 : 150,
+    }}
   >
     <button
       class="lightbox-backdrop"
@@ -51,7 +54,10 @@
 
     <div
       class="lightbox-container"
-      transition:scale={{ duration: 200, start: 0.95 }}
+      transition:scale={{
+        duration: prefersReducedMotion.current ? 0 : 200,
+        start: 0.95,
+      }}
     >
       <button
         class="lightbox-close"
@@ -166,6 +172,16 @@
       width: 40px;
       height: 40px;
       font-size: var(--text-lg, 1.25rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox-close {
+      transition: none;
+    }
+
+    .lightbox-close:hover {
+      transform: none;
     }
   }
 </style>

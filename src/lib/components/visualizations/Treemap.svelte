@@ -1,5 +1,5 @@
 <script module lang="ts">
-export type TreemapItem<K extends string = string> = {
+  export type TreemapItem<K extends string = string> = {
     key: K;
     value: number;
   };
@@ -8,10 +8,8 @@ export type TreemapItem<K extends string = string> = {
 <script lang="ts">
   import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
   import { scaleLinear } from "d3-scale";
-  import { tweened } from "svelte/motion";
+  import { Tween, prefersReducedMotion } from "svelte/motion";
   import { cubicOut } from "svelte/easing";
-
-
 
   type TreemapNode = {
     key?: string;
@@ -37,13 +35,19 @@ export type TreemapItem<K extends string = string> = {
   let mouseX = $state(0);
   let mouseY = $state(0);
 
-  const progress = tweened(0, {
+  const progress = new Tween(0, {
     duration: 650,
     easing: cubicOut,
   });
 
+  const displayedProgress = $derived(
+    prefersReducedMotion.current ? 1 : progress.current,
+  );
+
   $effect(() => {
-    progress.set(1);
+    void progress.set(1, {
+      duration: prefersReducedMotion.current ? 0 : 650,
+    });
   });
 
   const root = $derived.by(() => {
@@ -106,11 +110,11 @@ export type TreemapItem<K extends string = string> = {
     {#each leaves as leaf (leaf.key)}
       <g transform="translate({leaf.x}, {leaf.y})">
         <rect
-          width={leaf.w * $progress}
-          height={leaf.h * $progress}
+          width={leaf.w * displayedProgress}
+          height={leaf.h * displayedProgress}
           rx="6"
           fill={colorMeta.scale(leaf.value)}
-          opacity={$progress}
+          opacity={displayedProgress}
           role="img"
           aria-label="{getLabel(leaf.key)}: {leaf.value}"
           class="treemap-rect"
@@ -119,18 +123,18 @@ export type TreemapItem<K extends string = string> = {
           onmouseleave={() => (hovered = null)}
         />
 
-        {#if leaf.w * $progress > 50 && leaf.h * $progress > 30}
+        {#if leaf.w * displayedProgress > 50 && leaf.h * displayedProgress > 30}
           <foreignObject
             x="8"
             y="6"
-            width={leaf.w * $progress - 16}
-            height={leaf.h * $progress - 12}
+            width={leaf.w * displayedProgress - 16}
+            height={leaf.h * displayedProgress - 12}
             pointer-events="none"
           >
             <div
               class="treemap-text-container"
               style:color={getTextColor(leaf.value)}
-              style:opacity={$progress}
+              style:opacity={displayedProgress}
             >
               {getLabel(leaf.key)}
             </div>
@@ -172,7 +176,6 @@ export type TreemapItem<K extends string = string> = {
 
   .treemap-rect {
     cursor: pointer;
-    will-change: width, height, opacity;
     transition:
       width 0.6s cubic-bezier(0.16, 1, 0.3, 1),
       height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
@@ -216,7 +219,6 @@ export type TreemapItem<K extends string = string> = {
     color: var(--color-white);
     font-size: var(--text-xs);
     box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
-    will-change: top, left;
     transition:
       opacity var(--transition-fast),
       transform var(--transition-fast);
@@ -235,9 +237,17 @@ export type TreemapItem<K extends string = string> = {
       white-space: normal;
     }
   }
+
   @media (max-width: 400px) {
     .treemap-text-container {
       font-size: var(--text-xs);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .treemap-rect,
+    .tooltip {
+      transition: none;
     }
   }
 </style>
