@@ -99,8 +99,10 @@
             type="button"
             onclick={() => {
               if (group) onselectgroup?.(group.id);
-            }}>{group.name[lang]}</button
+            }}
           >
+            {group.name[lang]}
+          </button>
         {/if}
 
         {#each path.slice(0, -1) as ancestor (ancestor.id)}
@@ -202,29 +204,48 @@
 
 <style>
   .boarding-pass {
-    --atlas-tint: color-mix(
+    --atlas-tint-identity: color-mix(
       in srgb,
-      var(--atlas-accent) 7%,
+      var(--atlas-accent) 10%,
       var(--color-white)
     );
-
+    --atlas-tint-editorial: color-mix(
+      in srgb,
+      var(--atlas-accent) 10%,
+      var(--color-white)
+    );
     --ticket-perforation: color-mix(
       in oklch,
-      var(--atlas-accent) 35%,
-      transparent
+      var(--atlas-accent) 48%,
+      var(--color-white)
     );
+    --ticket-notch: 8px;
 
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-
     min-width: 0;
     overflow: hidden;
-
-    border-left: 10px solid var(--atlas-accent);
-    border-radius: var(--radius-lg);
-
-    background: var(--atlas-tint);
+    border: var(--border-1);
+    border-radius: var(--radius-sm);
+    background: var(--atlas-tint-editorial);
     color: var(--color-text);
+  }
+
+  /* Real cut-outs at the seam, not circles painted over the paper. */
+  @supports (mask-composite: intersect) {
+    .boarding-pass {
+      mask-image: radial-gradient(
+          circle at 40% 0,
+          transparent var(--ticket-notch),
+          #000 calc(var(--ticket-notch) + 0.5px)
+        ),
+        radial-gradient(
+          circle at 40% 100%,
+          transparent var(--ticket-notch),
+          #000 calc(var(--ticket-notch) + 0.5px)
+        );
+      mask-composite: intersect;
+    }
   }
 
   .ticket-identity,
@@ -242,6 +263,8 @@
 
     position: relative;
     gap: var(--space-1);
+    background: var(--atlas-tint-identity);
+    box-shadow: inset 0 3px 0 var(--atlas-accent);
   }
 
   .ticket-identity.has-illustration {
@@ -311,34 +334,9 @@
 
   .ticket-editorial {
     position: relative;
-
     gap: var(--space-2);
-
-    border-left: 2px dashed var(--ticket-perforation);
-  }
-
-  .ticket-editorial::before,
-  .ticket-editorial::after {
-    content: "";
-    position: absolute;
-
-    left: -10px;
-
-    width: 18px;
-    height: 18px;
-
-    border-radius: 50%;
-    background: var(--color-white);
-
-    pointer-events: none;
-  }
-
-  .ticket-editorial::before {
-    top: -9px;
-  }
-
-  .ticket-editorial::after {
-    bottom: -9px;
+    border-inline-start: 1px dashed var(--ticket-perforation);
+    background: var(--atlas-tint-editorial);
   }
 
   .ticket-caption {
@@ -424,6 +422,7 @@
   @media (max-width: 640px) {
     .boarding-pass {
       grid-template-columns: minmax(0, 1fr);
+      mask-image: none;
     }
 
     .ticket-identity,
@@ -432,13 +431,8 @@
     }
 
     .ticket-editorial {
-      border-left: 0;
-      border-top: 2px dashed var(--ticket-perforation);
-    }
-
-    .ticket-editorial::before,
-    .ticket-editorial::after {
-      display: none;
+      border-inline-start: 0;
+      border-block-start: 1px dashed var(--ticket-perforation);
     }
 
     .ticket-path button {
