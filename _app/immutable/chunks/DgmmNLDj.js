@@ -1,0 +1,1 @@
+import{B as e,it as t,nt as n}from"./CZGdmhNG.js";var r=t(null),i=e=>{n(r,e,!0)},a=()=>{n(r,null)},o={get image(){return e(r)}};export{o as n,i as r,a as t};

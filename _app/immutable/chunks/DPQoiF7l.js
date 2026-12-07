@@ -1,1 +1,0 @@
-import{U as e,it as t,ot as n}from"./CZ2De0-2.js";var r=n(null),i=e=>{t(r,e,!0)},a=()=>{t(r,null)},o={get image(){return e(r)}};export{o as n,i as r,a as t};
