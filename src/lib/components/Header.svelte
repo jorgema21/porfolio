@@ -328,7 +328,11 @@
     border-bottom: var(--border-1);
   }
 
-  @media (max-width: 860px) {
+    @media (max-width: 860px) {
+    .mobile-nav {
+      display: flex;
+    }
+
     .site-header {
       display: grid;
       grid-template-columns: 64px minmax(0, 1fr) 64px;
